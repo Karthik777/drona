@@ -37,12 +37,11 @@ dhrona-fixed = "dhrona.improve:fixed_cli"
 Repository = "https://github.com/Karthik777/drona"
 Documentation = "https://Karthik777.github.io/drona/"
 
-[project.entry-points.nbdev]
-dhrona = "dhrona._modidx:d"
-
 [project.entry-points."ramabana.ticks"]
 dhrona = "dhrona.improve:nightly"
 
+[project.entry-points.fastship]
+dhrona = "dhrona._modidx:d"
 [tool.hatch.build.targets.wheel]
 packages = ["dhrona"]
 
@@ -52,12 +51,20 @@ include = ["/dhrona", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "dhrona/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "dhrona"
+site-url = "https://Karthik777.github.io/drona"
+description = "train agents to choose and use the right tools"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
     "koshas>=0.1.7",
-    "nbdev>=3.3.11",
+    "fastship>=0.1.56",
     "notebook>=7.6.1",
     "pytest>=8.0.0",
 ]
 
-[tool.nbdev]
